@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function getComputerChoice() {
+            let num = Math.random();
+            let computerChoice;
+            if (num <= 0.3) {
+                computerChoice = "rock";
+            }
+            else if (num <= 0.6) {
+                computerChoice = "paper";
+            }
+            else {
+                computerChoice = "scissor";
+            }
+            return computerChoice;
+        }
+        function getHumanChoice() {
+            let message = prompt("What is your choice?");
+            let humanChoice = message.toLowerCase();
+            return humanChoice;
+        }
+        let humanScore = 0, computerScore = 0;
+        function playRound(humanChoice, computerChoice) {
+            if (humanChoice == "rock") {
+                if (computerChoice == "rock") {
+                    console.log("computer also choose rock so it's a tie")
+                }
+                else if (computerChoice == "paper") {
+                    computerScore++;
+                    console.log("computer choose paper so it's a win for him")
+                }
+                else {
+                    humanScore++;
+                    console.log("computer chose scissor so it's a wind")
+                }
+            }
+            if (humanChoice == "paper") {
+                if (computerChoice == "rock") {
+                    humanScore++;
+                    console.log("computer choose rock so it's a win")
+                }
+                else if (computerChoice == "paper") {
+                    console.log("computer also choose paper so it's a tie")
+                }
+                else {
+                    computerScore++;
+                    console.log("computer choose scissor so it's a win for him")
+                }
+            }
+            if (humanChoice == "scissor") {
+                if (computerChoice == "rock") {
+                    computerScore++;
+                    console.log("computer choose rock so it's a win for him")
+                }
+                else if (computerChoice == "paper") {
+                    humanScore++;
+                    console.log("computer choose paper so it's a win")
+                }
+                else {
+                    console.log("computer also choose scissor so it's a tie")
+                }
+            }
+        }
+        function playGame() {
+            humanScore = 0, computerScore = 0;
+            for (let i = 0; i < 5; i++) {
+                const humanSelection = getHumanChoice();
+                const computerSelection = getComputerChoice();
+                playRound(humanSelection, computerSelection);
+            }
+            console.log(`Final score — You: ${humanScore}, Computer: ${computerScore}`);
+            if (humanScore > computerScore) console.log("You win the game!");
+            else if (computerScore > humanScore) console.log("Computer wins the game!");
+            else console.log("It's a tie game!");
+        }
+        playGame();
+
+
+    </script>
+</body>
+
+</html>
